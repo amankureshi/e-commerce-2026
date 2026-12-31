@@ -25,7 +25,7 @@ const WhyChooseUs = () => {
                         return (
                             <div key={index} className="group relative overflow-hidden rounded-2xl border border-slate-200 bg-[#f8f7f4] p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-pink-200 hover:bg-white hover:shadow-xl hover:shadow-slate-200/60 sm:p-7">
                                 <div className="absolute -right-10 -top-10 h-24 w-24 rounded-full bg-blue-100/50 blur-2xl transition-transform duration-500 group-hover:scale-150" />
-                                <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-300 text-white shadow-lg shadow-pink-300/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-slate-900">
+                                <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-pink-700 text-white shadow-lg shadow-pink-300/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-slate-900">
                                     <Icon className="text-xl" />
                                 </div>
                                 <h3 className="relative mt-5 text-base font-bold text-slate-900 sm:text-lg">{feature.title}</h3>

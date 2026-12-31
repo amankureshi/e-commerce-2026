@@ -43,7 +43,7 @@ const Product = ({ product }) => {
         <Link
           to={`/product/${id}`}
           aria-label={`View ${title}`}
-          className="absolute bottom-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-blue-700"
+          className="absolute bottom-3 right-3 z-20 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900 text-white shadow-lg transition-all duration-300 hover:scale-110 hover:bg-pink-700"
         >
           <FaPlus className="text-[9px]" />
         </Link>

@@ -9,7 +9,6 @@ export const CartProvider = ({ children }) => {
     const { user } = useAuth();
     const [cart, setCart] = useState([]);
 
-    // user login ho to uska cart laao, logout ho to khali karo
     useEffect(() => {
         if (user) API.get("/cart").then((res) => setCart(res.data));
         else setCart([]);

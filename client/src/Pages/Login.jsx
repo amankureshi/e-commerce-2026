@@ -1,6 +1,6 @@
-
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "../Context/AuthContext";
 import {
     FaEnvelope,
     FaLock,
@@ -9,11 +9,14 @@ import {
     FaSignInAlt,
 } from "react-icons/fa";
 
+
 const Login = () => {
+    const { login } = useAuth();
+    const [error, setError] = useState("");
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
 
     const [showPassword, setShowPassword] = useState(false);
-
     const [formData, setFormData] = useState({
         email: "",
         password: "",
@@ -28,31 +31,46 @@ const Login = () => {
         }));
     };
 
-    const handleSubmit = (e) => {
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setError("");
+        setLoading(true);
 
-        console.log("Login Data:", formData);
+        try {
+            const data = await login(
+                formData.email,
+                formData.password
+            );
 
-        // Abhi demo ke liye
-        // Login ke baad checkout par bhej sakte ho
-        navigate("/cart");
+            if (data.user.role === "admin") {
+                navigate("/admin/dashboard");
+            } else {
+                navigate("/");
+            }
+
+        } catch (error) {
+            setError(
+                error.response?.data?.message ||
+                error.message ||
+                "Login failed"
+            );
+        } finally {
+            setLoading(false);
+        }
     };
+
 
     return (
         <main className="min-h-screen bg-[#f8f7f4]">
-
             <div className="mx-auto grid min-h-screen w-full max-w-7xl lg:grid-cols-2">
-
                 {/* ================= LEFT SIDE ================= */}
                 <div className="relative hidden overflow-hidden bg-[#1D2434] lg:flex lg:items-center">
-
                     {/* Decorative circles */}
                     <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#E0BDB7]/20 blur-3xl" />
-
                     <div className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-[#E0BDB7]/10 blur-3xl" />
 
                     <div className="relative z-10 px-12 xl:px-20">
-
                         {/* Logo */}
                         <div className="mb-12">
                             <h2 className="text-2xl font-bold tracking-tight text-white">
@@ -78,7 +96,6 @@ const Login = () => {
 
                         {/* Features */}
                         <div className="mt-10 space-y-4">
-
                             <div className="flex items-center gap-3">
                                 <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#E0BDB7] text-sm font-bold text-[#1D2434]">
                                     ✓
@@ -108,16 +125,13 @@ const Login = () => {
                                     Enjoy a faster checkout
                                 </p>
                             </div>
-
                         </div>
                     </div>
                 </div>
 
                 {/* ================= RIGHT SIDE ================= */}
                 <div className="flex items-center justify-center px-4 py-10 sm:px-6 lg:px-10 xl:px-16">
-
                     <div className="w-full max-w-md">
-
                         {/* Mobile Logo */}
                         <div className="mb-8 text-center lg:hidden">
                             <h2 className="text-2xl font-bold text-[#1D2434]">
@@ -127,7 +141,6 @@ const Login = () => {
 
                         {/* Heading */}
                         <div className="mb-8">
-
                             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E0BDB7]">
                                 Welcome Back
                             </p>
@@ -139,12 +152,10 @@ const Login = () => {
                             <p className="mt-2 text-sm text-slate-500">
                                 Enter your details to access your account.
                             </p>
-
                         </div>
 
                         {/* ================= FORM ================= */}
                         <form onSubmit={handleSubmit} className="space-y-5">
-
                             {/* Email */}
                             <div>
                                 <label
@@ -155,7 +166,6 @@ const Login = () => {
                                 </label>
 
                                 <div className="relative">
-
                                     <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400" />
 
                                     <input
@@ -166,33 +176,14 @@ const Login = () => {
                                         onChange={handleChange}
                                         placeholder="Enter your email"
                                         required
-                                        className="
-                      w-full
-                      rounded-xl
-                      border
-                      border-slate-200
-                      bg-white
-                      py-3.5
-                      pl-11
-                      pr-4
-                      text-sm
-                      text-[#1D2434]
-                      outline-none
-                      transition-all
-                      placeholder:text-slate-400
-                      focus:border-[#E0BDB7]
-                      focus:ring-2
-                      focus:ring-[#E0BDB7]/30
-                    "
+                                        className="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-11 pr-4 text-sm text-[#1D2434] outline-none transition-all placeholder:text-slate-400 focus:border-[#E0BDB7] focus:ring-2 focus:ring-[#E0BDB7]/30"
                                     />
-
                                 </div>
                             </div>
 
                             {/* Password */}
                             <div>
                                 <div className="mb-2 flex items-center justify-between">
-
                                     <label
                                         htmlFor="password"
                                         className="block text-sm font-semibold text-[#1D2434]"
@@ -206,11 +197,9 @@ const Login = () => {
                                     >
                                         Forgot Password?
                                     </button>
-
                                 </div>
 
                                 <div className="relative">
-
                                     <FaLock className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-slate-400" />
 
                                     <input
@@ -221,24 +210,7 @@ const Login = () => {
                                         onChange={handleChange}
                                         placeholder="Enter your password"
                                         required
-                                        className="
-                      w-full
-                      rounded-xl
-                      border
-                      border-slate-200
-                      bg-white
-                      py-3.5
-                      pl-11
-                      pr-12
-                      text-sm
-                      text-[#1D2434]
-                      outline-none
-                      transition-all
-                      placeholder:text-slate-400
-                      focus:border-[#E0BDB7]
-                      focus:ring-2
-                      focus:ring-[#E0BDB7]/30
-                    "
+                                        className="w-full rounded-xl border border-slate-200 bg-white py-3.5 pl-11 pr-12 text-sm text-[#1D2434] outline-none transition-all placeholder:text-slate-400 focus:border-[#E0BDB7] focus:ring-2 focus:ring-[#E0BDB7]/30"
                                     />
 
                                     <button
@@ -248,13 +220,11 @@ const Login = () => {
                                     >
                                         {showPassword ? <FaEyeSlash /> : <FaEye />}
                                     </button>
-
                                 </div>
                             </div>
 
                             {/* Remember Me */}
                             <div className="flex items-center gap-2">
-
                                 <input
                                     id="remember"
                                     type="checkbox"
@@ -267,37 +237,22 @@ const Login = () => {
                                 >
                                     Remember me
                                 </label>
-
                             </div>
 
                             {/* Submit */}
+                            {error && (
+                                <p className="text-sm text-red-500">
+                                    {error}
+                                </p>
+                            )}
                             <button
                                 type="submit"
-                                className="
-                  flex
-                  w-full
-                  items-center
-                  justify-center
-                  gap-2
-                  rounded-xl
-                  bg-[#1D2434]
-                  px-6
-                  py-3.5
-                  text-sm
-                  font-bold
-                  text-white
-                  transition-all
-                  duration-300
-                  hover:-translate-y-0.5
-                  hover:bg-[#E0BDB7]
-                  hover:text-[#1D2434]
-                  hover:shadow-lg
-                "
+                                disabled={loading}
+                                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#1D2434] px-6 py-3.5 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#E0BDB7] hover:text-[#1D2434] hover:shadow-lg disabled:opacity-60"
                             >
                                 <FaSignInAlt className="text-sm" />
-                                Sign In
+                                {loading ? "Signing In..." : "Sign In"}
                             </button>
-
                         </form>
 
                         {/* Divider */}
@@ -321,7 +276,6 @@ const Login = () => {
                                 Create Account
                             </Link>
                         </p>
-
                     </div>
                 </div>
             </div>

@@ -1,16 +1,33 @@
+
 import React, { createContext, useEffect, useState } from "react";
 
 export const ProductContext = createContext();
 
 const ProductProvider = ({ children }) => {
   const [products, setProduct] = useState([]);
-  const [cartItems, setCartItems] = useState([]);
 
+  // Load cart from localStorage
+  const [cartItems, setCartItems] = useState(() => {
+    try {
+      const savedCart = localStorage.getItem("cartItems");
+      return savedCart ? JSON.parse(savedCart) : [];
+    } catch (error) {
+      console.error("Cart loading error:", error);
+      return [];
+    }
+  });
+
+  // Save cart whenever cartItems changes
+  useEffect(() => {
+    localStorage.setItem("cartItems", JSON.stringify(cartItems));
+  }, [cartItems]);
+
+  // Fetch Products
   useEffect(() => {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
-          "https://fakestoreapi.com/products"
+          "http://localhost:5000/api/products"
         );
 
         if (!response.ok) {
@@ -35,62 +52,75 @@ const ProductProvider = ({ children }) => {
     fetchProducts();
   }, []);
 
-
   // Add to cart
   const addToCart = (product) => {
-    const exitstingItem = cartItems.find((item) => item.id === product.id);
-    if (exitstingItem) {
-      setCartItems(
-        cartItems.map((item) =>
+    setCartItems((prevItems) => {
+      const existingItem = prevItems.find(
+        (item) => item.id === product.id
+      );
+
+      if (existingItem) {
+        return prevItems.map((item) =>
           item.id === product.id
             ? { ...item, quantity: item.quantity + 1 }
-            : item,
-        ),
-      );
-    } else {
-      setCartItems([
-        ...cartItems,
+            : item
+        );
+      }
+
+      return [
+        ...prevItems,
         {
           ...product,
           quantity: 1,
         },
-      ]);
-    }
+      ];
+    });
   };
+
+  // Increase Quantity
   const increaseQuantity = (id) => {
-    setCartItems(
-      cartItems.map((item) =>
-        item.id === id ? { ...item, quantity: item.quantity + 1 } : item,
-      ),
+    setCartItems((prevItems) =>
+      prevItems.map((item) =>
+        item.id === id
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      )
     );
   };
+
+  // Decrease Quantity
   const decreaseQuantity = (id) => {
-    setCartItems(
-      cartItems
+    setCartItems((prevItems) =>
+      prevItems
         .map((item) =>
-          item.id === id ? { ...item, quantity: item.quantity - 1 } : item,
+          item.id === id
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
         )
-        .filter((item) => item.quantity > 0),
+        .filter((item) => item.quantity > 0)
     );
   };
+
+  // Remove Item
   const removeItem = (id) => {
-    setCartItems(cartItems.filter((item) => item.id !== id));
+    setCartItems((prevItems) =>
+      prevItems.filter((item) => item.id !== id)
+    );
   };
+
   return (
-    <div>
-      <ProductContext.Provider
-        value={{
-          products,
-          cartItems,
-          addToCart,
-          increaseQuantity,
-          decreaseQuantity,
-          removeItem,
-        }}
-      >
-        {children}
-      </ProductContext.Provider>
-    </div>
+    <ProductContext.Provider
+      value={{
+        products,
+        cartItems,
+        addToCart,
+        increaseQuantity,
+        decreaseQuantity,
+        removeItem,
+      }}
+    >
+      {children}
+    </ProductContext.Provider>
   );
 };
 

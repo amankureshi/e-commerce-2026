@@ -40,7 +40,7 @@ const Cart = () => {
       <section className="min-h-[70vh] bg-[#fafafa] py-16 sm:py-20">
         <div className="mx-auto flex min-h-[55vh] max-w-2xl flex-col items-center justify-center px-4 text-center">
 
-          <div className="flex h-24 w-24 items-center justify-center rounded-full bg-blue-50 text-blue-600 shadow-inner">
+          <div className="flex h-24 w-24 items-center justify-center rounded-full bg-blue-50 text-pink-600 shadow-inner">
             <FaShoppingBag className="text-3xl" />
           </div>
 
@@ -55,7 +55,7 @@ const Cart = () => {
 
           <Link
             to="/products"
-            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:bg-slate-900 hover:shadow-xl"
+            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-pink-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:bg-slate-900 hover:shadow-xl"
           >
             <FaShoppingBag className="text-xs" />
             Continue Shopping
@@ -75,7 +75,7 @@ const Cart = () => {
 
           <Link
             to="/products"
-            className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-slate-500 transition-colors hover:text-blue-600 sm:text-sm"
+            className="mb-5 inline-flex items-center gap-2 text-xs font-semibold text-pink-500 transition-colors hover:text-pink-600 sm:text-sm"
           >
             <FaArrowLeft className="text-[10px]" />
             Continue Shopping
@@ -370,7 +370,7 @@ const Cart = () => {
 
                 <Link
                   to="/checkout"
-                  className="flex w-full items-center justify-center rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:bg-slate-900 hover:shadow-xl"
+                  className="flex w-full items-center justify-center rounded-xl bg-pink-600 px-5 py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-600/20 transition-all duration-300 hover:bg-slate-900 hover:shadow-xl"
                 >
                   Proceed to Checkout
                 </Link>

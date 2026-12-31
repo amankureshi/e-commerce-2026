@@ -4,18 +4,51 @@ import cors from "cors";
 import connectDB from "./config/db.js";
 import authRoutes from "./routes/authRoutes.js";
 import cartRoutes from "./routes/cartRoutes.js";
-
-connectDB();
+import adminRoutes from "./routes/adminRoutes.js";
+import orderRoutes from "./routes/orderRoutes.js";
 
 const app = express();
-app.use(cors({ origin: "http://localhost:5173" })); // Vite ka default port
+
+app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
 app.use("/api/cart", cartRoutes);
+app.use("/api/admin", adminRoutes);
+app.use("/api/orders", orderRoutes);
+app.get("/api/products", async (req, res) => {
+  try {
+    const response = await fetch("https://fakestoreapi.com/products");
 
-app.get("/", (req, res) => res.send("API running"));
+    if (!response.ok) {
+      throw new Error("Products API failed");
+    }
 
-app.listen(process.env.PORT, () =>
-  console.log(`Server running on port ${process.env.PORT}`),
-);
+    const products = await response.json();
+    res.status(200).json(products);
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to fetch products",
+    });
+  }
+});
+app.get("/", (req, res) => {
+  res.send("API running");
+});
+
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup error:", error);
+    process.exit(1);
+  }
+};
+
+startServer();

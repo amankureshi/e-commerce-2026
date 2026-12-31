@@ -1,7 +1,4 @@
 import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import heroImg from "./assets/hero.png";
 import "./App.css";
 import Navbar from "./Components/Navbar";
 import Header from "./Components/Header";
@@ -18,6 +15,7 @@ import Login from "./Pages/Login";
 import Footer from "./Components/Footer";
 import ProtectedRoute from "./Components/ProtectedRoute";
 import Checkout from "./Pages/Checkout";
+import AdminDashboard from "./Pages/Admin/Dashboard";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -45,6 +43,7 @@ function App() {
         <Route path="/product/:id" element={<ProductDetails />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
       </Routes>
       <Footer />
     </>

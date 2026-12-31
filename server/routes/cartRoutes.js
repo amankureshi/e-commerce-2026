@@ -3,7 +3,7 @@ import Cart from "../models/Cart.js";
 import auth from "../middleware/auth.js";
 
 const router = express.Router();
-router.use(auth); // neeche ke sab routes protected hain
+router.use(auth);
 
 const getCart = async (userId) =>
   (await Cart.findOne({ user: userId })) ||

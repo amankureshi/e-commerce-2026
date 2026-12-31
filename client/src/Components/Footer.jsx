@@ -19,7 +19,7 @@ const Footer = () => {
                 <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
 
                     <div>
-                        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#E0BDB6]">
+                        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-pink-500">
                             Stay Updated
                         </p>
 
@@ -60,7 +60,7 @@ const Footer = () => {
                     {/* BRAND */}
                     <div>
                         <h2 className="text-2xl font-bold">
-                            Shop<span className="text-[#E0BDB6]">Nest</span>
+                            Ar<span className="text-[#e12b6b]">manee</span>
                         </h2>
 
                         <p className="mt-4 max-w-sm text-sm leading-7 text-slate-400">

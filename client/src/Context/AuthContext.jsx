@@ -14,24 +14,56 @@ export const useAuth = () => {
     return context;
 };
 
+const API_URL = "http://localhost:5000/api/auth";
+
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
+    const [user, setUser] = useState(() => {
+        const savedUser = localStorage.getItem("user");
+        return savedUser ? JSON.parse(savedUser) : null;
+    });
 
-    const register = async (name, email, password) => {
-        const response = await axios.post(
-            "http://localhost:5000/api/auth/register",
-            { name, email, password }
-        );
-
-        if (response.data.user) {
-            setUser(response.data.user);
+    const saveAuth = (data) => {
+        if (data.token) {
+            localStorage.setItem("token", data.token);
         }
 
+        if (data.user) {
+            localStorage.setItem("user", JSON.stringify(data.user));
+            setUser(data.user);
+        }
+    };
+
+    const register = async (name, email, password) => {
+        const response = await axios.post(`${API_URL}/register`, {
+            name,
+            email,
+            password,
+        });
+
+        saveAuth(response.data);
         return response.data;
     };
 
+    const login = async (email, password) => {
+        const response = await axios.post(`${API_URL}/login`, {
+            email,
+            password,
+        });
+
+        saveAuth(response.data);
+        return response.data;
+    };
+
+    const logout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        setUser(null);
+    };
+
     return (
-        <AuthContext.Provider value={{ user, setUser, register }}>
+        <AuthContext.Provider
+            value={{ user, setUser, register, login, logout }}
+        >
             {children}
         </AuthContext.Provider>
     );
