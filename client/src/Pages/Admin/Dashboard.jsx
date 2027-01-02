@@ -29,7 +29,7 @@ const Dashboard = () => {
         const fetchDashboardStats = async () => {
             try {
                 const response = await fetch(
-                    "http://localhost:5000/api/admin/stats",
+                    "https://e-commerce-2026-backend-one.vercel.app/api/admin/stats",
                     {
                         headers: {
                             Authorization: `Bearer ${localStorage.getItem("token")}`,
