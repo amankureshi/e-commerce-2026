@@ -71,7 +71,7 @@ const Checkout = () => {
       };
 
       const response = await fetch(
-        "https://e-commerce-2026-backend-one.vercel.app/api/orders"
+        "https://e-commerce-2026-backend-one.vercel.app/api/orders",
         {
           method: "POST",
           headers: {
