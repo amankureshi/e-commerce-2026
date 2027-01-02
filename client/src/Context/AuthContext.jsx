@@ -14,7 +14,7 @@ export const useAuth = () => {
     return context;
 };
 
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = "https://e-commerce-2026-backend-one.vercel.app/api/auth";
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(() => {
