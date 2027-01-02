@@ -27,7 +27,7 @@ const ProductProvider = ({ children }) => {
     const fetchProducts = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/products"
+          "https://e-commerce-2026-backend-one.vercel.app/api/products"
         );
 
         if (!response.ok) {
