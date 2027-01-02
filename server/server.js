@@ -12,10 +12,25 @@ const app = express();
 app.use(cors({ origin: "http://localhost:5173" }));
 app.use(express.json());
 
+// Connect to MongoDB on Vercel
+if (process.env.VERCEL) {
+  app.use(async (req, res, next) => {
+    try {
+      await connectDB();
+      next();
+    } catch (error) {
+      res.status(500).json({
+        message: "Database connection failed",
+      });
+    }
+  });
+}
+
 app.use("/api/auth", authRoutes);
 app.use("/api/cart", cartRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/orders", orderRoutes);
+
 app.get("/api/products", async (req, res) => {
   try {
     const response = await fetch("https://fakestoreapi.com/products");
@@ -32,6 +47,7 @@ app.get("/api/products", async (req, res) => {
     });
   }
 });
+
 app.get("/", (req, res) => {
   res.send("API running");
 });
@@ -46,9 +62,13 @@ const startServer = async () => {
       console.log(`Server running on port ${PORT}`);
     });
   } catch (error) {
-    console.error("Server startup error:", error);
+    console.error("Server startup error:", error.message);
     process.exit(1);
   }
 };
 
-startServer();
+export default app;
+
+if (!process.env.VERCEL) {
+  startServer();
+}

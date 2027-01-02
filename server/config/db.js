@@ -1,12 +1,20 @@
 import mongoose from "mongoose";
 
+let cachedConnection = null;
+
 const connectDB = async () => {
+  if (cachedConnection && mongoose.connection.readyState === 1) {
+    return cachedConnection;
+  }
+
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    cachedConnection = await mongoose.connect(process.env.MONGO_URI);
     console.log("MongoDB Connected Successfully");
+    return cachedConnection;
   } catch (error) {
+    cachedConnection = null;
     console.error("MongoDB Connection Error:", error.message);
-    process.exit(1);
+    throw error;
   }
 };
 
