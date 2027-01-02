@@ -42,6 +42,8 @@ app.get("/api/products", async (req, res) => {
     const products = await response.json();
     res.status(200).json(products);
   } catch (error) {
+    console.error("Products API Error:", error.message);
+
     res.status(500).json({
       message: "Failed to fetch products",
     });
