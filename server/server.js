@@ -36,7 +36,9 @@ app.get("/api/products", async (req, res) => {
     const response = await fetch("https://fakestoreapi.com/products");
 
     if (!response.ok) {
-      throw new Error("Products API failed");
+      throw new Error(
+        `Products API failed: ${response.status} ${response.statusText}`,
+      );
     }
 
     const products = await response.json();
