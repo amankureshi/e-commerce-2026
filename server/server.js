@@ -9,7 +9,14 @@ import orderRoutes from "./routes/orderRoutes.js";
 
 const app = express();
 
-app.use(cors({ origin: "http://localhost:5173" }));
+app.use(
+  cors({
+    origin: [
+      "http://localhost:5173",
+      "https://e-commerce-2026-client-chi.vercel.app",
+    ],
+  }),
+);
 app.use(express.json());
 
 // Connect to MongoDB on Vercel
