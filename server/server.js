@@ -33,15 +33,27 @@ app.use("/api/orders", orderRoutes);
 
 app.get("/api/products", async (req, res) => {
   try {
-    const response = await fetch("https://fakestoreapi.com/products");
+    const response = await fetch("https://dummyjson.com/products?limit=0");
 
     if (!response.ok) {
-      throw new Error(
-        `Products API failed: ${response.status} ${response.statusText}`,
-      );
+      throw new Error(`Products API failed: ${response.status}`);
     }
 
-    const products = await response.json();
+    const data = await response.json();
+
+    const products = data.products.map((product) => ({
+      id: product.id,
+      title: product.title,
+      price: product.price,
+      description: product.description,
+      category: product.category,
+      image: product.thumbnail,
+      rating: {
+        rate: product.rating,
+        count: product.reviews?.length || 0,
+      },
+    }));
+
     res.status(200).json(products);
   } catch (error) {
     console.error("Products API Error:", error.message);

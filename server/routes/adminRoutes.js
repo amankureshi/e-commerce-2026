@@ -72,11 +72,13 @@ router.get("/stats", auth, adminOnly, async (req, res) => {
     let totalProducts = 0;
 
     try {
-      const productResponse = await fetch("https://fakestoreapi.com/products");
+      const productResponse = await fetch(
+        "https://dummyjson.com/products?limit=0",
+      );
 
       if (productResponse.ok) {
         const products = await productResponse.json();
-        totalProducts = products.length;
+        totalProducts = products.products.length;
       }
     } catch (error) {
       console.error("Products API Error:", error.message);
